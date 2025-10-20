@@ -35,3 +35,44 @@ def print_student_list():
     else:
         for s in student_list:
             print(f" - Ten: {s['name']}, Nam sinh: {s['year_of_birth']}, Dia chi: {s['address']}")
+            student_list = [
+    {"name": "Hoang Van Ah", "year_of_birth": 2005, "address": "Da Lat"},
+    {"name": "Vo Thi Bao", "year_of_birth": 2002, "address": "Quang Tri"},
+    {"name": "Le Van Hoa", "year_of_birth": 2004, "address": "Hue"}
+]
+
+def search_student(search_name):
+    """
+    - In ra tiêu đề "--- KET QUA TIM KIEM ---".
+    - Tìm tất cả sinh viên có tên chứa search_name (không phân biệt hoa/thường).
+    - In kết quả, hoặc thông báo nếu không có.
+    """
+    print("--- KET QUA TIM KIEM ---")
+    found = False
+    for s in student_list:
+        if search_name.lower() in s["name"].lower():
+            print(f" - Ten: {s['name']}, Nam sinh: {s['year_of_birth']}, Dia chi: {s['address']}")
+            found = True
+    if not found:
+        print("Khong tim thay sinh vien nao.")
+        # --- Phần thực thi chính để kiểm tra ---
+# Sinh viên không cần chỉnh sửa phần này.
+if __name__ == "__main__":
+    print("--- CHUONG TRINH QUAN LY SINH VIEN ---")
+    
+    # Yêu cầu 1: Thêm sinh viên
+    print("\n1. Them sinh vien:")
+    add_student("Hoang Van Ah", 2005, "Da Lat")
+    add_student("Vo Thi Bao", 2002, "Quang Tri")
+    add_student("Le Van Hoa", 2004, "Hue")
+
+    # Yêu cầu 2: In danh sách
+    print("\n2. In danh sach sinh vien:")
+    print_student_list()
+
+    # Yêu cầu 3: Tìm kiếm
+    print("\n3. Tim kiem sinh vien theo ten 'Anh':")
+    search_student("Anh")
+    
+    print("\nTim kiem sinh vien theo ten 'Dung':")
+    search_student("Dung")
